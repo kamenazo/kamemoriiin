@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>亀森医院</title>
+  <style>
+    :root {
+      --main: #29524a;
+      --main-dark: #1b3832;
+      --bg: #f6f7f5;
+      --card: #ffffff;
+      --sub: #e9efec;
+      --text: #2c2c2c;
+      --muted: #666666;
+      --border: #d0d7d3;
+      --error-bg: #fdf0f0;
+      --error-border: #d98282;
+      --error-text: #9e1b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    header {
+      background-color: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px 0;
+      text-align: center;
+    }
+
+    .site-title {
+      margin: 0 0 16px;
+      font-size: 1.7rem;
+      letter-spacing: 0.12em;
+      color: var(--main);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-top: 1px solid var(--border);
+      background-color: #fafbfa;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: bold;
+      padding: 14px 20px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--main);
+      background-color: var(--sub);
+    }
+
+    .nav-btn.active {
+      color: var(--main);
+      border-bottom-color: var(--main);
+      background-color: var(--card);
+    }
+
+    main {
+      max-width: 820px;
+      margin: 32px auto 64px;
+      padding: 0 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-size: 1.35rem;
+      color: var(--main);
+      border-left: 4px solid var(--main);
+      padding-left: 12px;
+    }
+
+    h3 {
+      margin-top: 24px;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+      color: var(--main-dark);
+    }
+
+    .info-box {
+      background-color: var(--sub);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+
+    .treatment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .treatment-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      background-color: #fcfdfb;
+    }
+
+    .treatment-card h3 {
+      margin-top: 0;
+      font-size: 1rem;
+      color: var(--main);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .submit-btn {
+      background-color: var(--main);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--main-dark);
+    }
+
+    .secondary-btn {
+      background-color: #ffffff;
+      color: var(--main);
+      border: 1px solid var(--main);
+      border-radius: 4px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 4px;
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-weight: bold;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+
+    .result-image-placeholder {
+      margin-top: 16px;
+      padding: 48px 20px;
+      border: 2px dashed var(--main);
+      background-color: var(--sub);
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--main-dark);
+      border-radius: 6px;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="site-title">亀森医院</h1>
+    <nav aria-label="メインメニュー">
+      <button type="button" class="nav-btn active" data-tab="about">当医院について</button>
+      <button type="button" class="nav-btn" data-tab="treatment">治療法</button>
+      <button type="button" class="nav-btn" data-tab="reservation">予約</button>
+      <button type="button" class="nav-btn" data-tab="checkup">検査結果照合</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. 当医院について（初期表示） -->
+    <section id="about" class="tab-panel active">
+      <h2>当医院について</h2>
+
+      <h3>院長挨拶</h3>
+      <p>
+        亀森医院のホームページをご覧いただきありがとうございます。院長の亀森でございます。<br>
+        当院では地域の皆さまが安心して心身の不調をご相談いただけるよう、一人ひとりの状態に合わせた丁寧な診療を心がけております。<br>
+        気になる症状や違和感がある際は、どうぞお早めにご相談ください。
+      </p>
+
+      <div class="info-box">
+        <h3>営業日・診療時間</h3>
+        <p style="margin: 0;">
+          <strong>診療日：</strong>月・火・木・金・土<br>
+          <strong>休診日：</strong>水曜・日曜・祝日<br>
+          <strong>診療時間：</strong>9:00〜12:30 / 14:00〜18:00（土曜は17:00まで）
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 治療法 -->
+    <section id="treatment" class="tab-panel">
+      <h2>治療法</h2>
+      <p>患者さまの症状や経過に応じて、いくつかの治療法を組み合わせてご案内しています。</p>
+
+      <div class="treatment-grid">
+        <div class="treatment-card">
+          <h3>① 薬物療法</h3>
+          <p>症状や体質に合わせて処方薬を調整し、痛みの緩和や体調の安定を図ります。定期的な経過観察を行いながら量を微調整します。</p>
+        </div>
+        <div class="treatment-card">
+          <h3>② 理学・温熱療法</h3>
+          <p>筋肉のこわばりや血行不良に対して、温熱機器やストレッチ指導を行い、身体機能の回復をサポートします。</p>
+        </div>
+        <div class="treatment-card">
+          <h3>③ カウンセリング・生活指導</h3>
+          <p>睡眠・食事・ストレスなどの生活習慣を振り返り、無理なく続けられるセルフケアや相談を通じたサポートを行います。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 予約（常に「予約できませんでした」と表示） -->
+    <section id="reservation" class="tab-panel">
+      <h2>予約</h2>
+      <p>ご希望の日時と必要事項をご入力のうえ、送信してください。</p>
+
+      <form id="reservation-form">
+        <div class="form-group">
+          <label for="res-name">お名前</label>
+          <input type="text" id="res-name" placeholder="例：山田 花子" required>
+        </div>
+        <div class="form-group">
+          <label for="res-date">ご希望日</label>
+          <input type="date" id="res-date" required>
+        </div>
+        <div class="form-group">
+          <label for="res-symptom">ご相談内容・備考</label>
+          <textarea id="res-symptom" rows="3" placeholder="気になる症状をご記入ください"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">予約する</button>
+      </form>
+
+      <div id="reservation-error" class="error-msg" role="alert">
+        予約できませんでした。
+      </div>
+    </section>
+
+    <!-- 4. 健康診断・検査結果照合 -->
+    <section id="checkup" class="tab-panel">
+      <!-- 照合入力ビュー -->
+      <div id="checkup-form-view">
+        <h2>健康診断・検査結果照合</h2>
+        <p>
+          当院の健康診断では、基本計測・血液検査・尿検査・問診を実施しております。<br>
+          受診された方の検査結果は、下記の「検査結果照合」よりご確認いただけます。
+        </p>
+
+        <hr>
+
+        <h3>検査結果照合</h3>
+        <form id="checkup-form">
+          <div class="form-group">
+            <label for="booking-code">予約番号</label>
+            <input type="text" id="booking-code" placeholder="例：OT0918" autocomplete="off" required>
+          </div>
+          <div class="form-group">
+            <label for="birth-date">生年月日</label>
+            <input type="text" id="birth-date" placeholder="例：1999/01/01" autocomplete="off" required>
+            <div class="hint">※ YYYY/MM/DD 形式で入力してください</div>
+          </div>
+          <button type="submit" class="submit-btn">結果を照合する</button>
+        </form>
+
+        <div id="checkup-error" class="error-msg" role="alert">
+          該当する検査結果が見つかりませんでした。予約番号と生年月日をご確認ください。
+        </div>
+      </div>
+
+      <!-- 照合成功後の遷移先ビュー -->
+      <div id="checkup-result-view" style="display: none;">
+        <h2>検査結果</h2>
+        <p>照合が完了しました。検査結果は以下の通りです。</p>
+
+        <div class="result-image-placeholder">
+          画像
+        </div>
+
+        <button type="button" id="back-to-checkup-btn" class="secondary-btn">照合画面に戻る</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 亀森医院
+  </footer>
+
+  <script>
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    function switchTab(tabName, updateHash = true) {
+      navButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === tabName);
+      });
+      if (updateHash) {
+        history.replaceState(null, '', '#' + tabName);
+      }
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    // URLハッシュがあれば該当タブを開く（なければ「当医院について」）
+    const initialHash = location.hash.replace('#', '');
+    const validTabs = ['about', 'treatment', 'reservation', 'checkup'];
+    switchTab(validTabs.includes(initialHash) ? initialHash : 'about', false);
+
+    // 予約フォーム：送信しても必ず「予約できませんでした。」を表示
+    const reservationForm = document.getElementById('reservation-form');
+    const reservationError = document.getElementById('reservation-error');
+    reservationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      reservationError.style.display = 'block';
+});
+// 検査結果照合：予約番号「OT0918」、生年月日「1999/01/01」で結果表示へ遷移
+const checkupForm = document.getElementById('checkup-form');
+const checkupError = document.getElementById('checkup-error');
+const checkupFormView = document.getElementById('checkup-form-view');
+const checkupResultView = document.getElementById('checkup-result-view');
+const backToCheckupBtn = document.getElementById('back-to-checkup-btn');
+checkupForm.addEventListener('submit', (e) => {
+e.preventDefault();
+const code = document.getElementById('booking-code').value.trim().toUpperCase();
+const birth = document.getElementById('birth-date').value.trim();
+if (code === 'OT0918' && birth === '1999/01/01') {
+checkupError.style.display = 'none';
+checkupFormView.style.display = 'none';
+checkupResultView.style.display = 'block';
+history.replaceState(null, '', '#checkup-result');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+} else {
+checkupError.style.display = 'block';
+}
+});
+backToCheckupBtn.addEventListener('click', () => {
+checkupResultView.style.display = 'none';
+checkupFormView.style.display = 'block';
+history.replaceState(null, '', '#checkup');
+});
