@@ -235,10 +235,10 @@
   <header>
     <h1 class="site-title">亀森医院</h1>
     <nav aria-label="メインメニュー">
-      <button type="button" class="nav-btn active" data-tab="about">当医院について</button>
-      <button type="button" class="nav-btn" data-tab="treatment">治療法</button>
-      <button type="button" class="nav-btn" data-tab="reservation">予約</button>
-      <button type="button" class="nav-btn" data-tab="checkup">検査結果照合</button>
+      <button type="button" class="nav-btn active" onclick="showTab('about', this)">当医院について</button>
+      <button type="button" class="nav-btn" onclick="showTab('treatment', this)">治療法</button>
+      <button type="button" class="nav-btn" onclick="showTab('reservation', this)">予約</button>
+      <button type="button" class="nav-btn" onclick="showTab('checkup', this)">検査結果照合</button>
     </nav>
   </header>
 
@@ -290,7 +290,7 @@
       <h2>予約</h2>
       <p>ご希望の日時と必要事項をご入力のうえ、送信してください。</p>
 
-      <form id="reservation-form">
+      <form onsubmit="handleReservation(event)">
         <div class="form-group">
           <label for="res-name">お名前</label>
           <input type="text" id="res-name" placeholder="例：山田 花子" required>
@@ -324,7 +324,7 @@
         <hr>
 
         <h3>検査結果照合</h3>
-        <form id="checkup-form">
+        <form onsubmit="handleCheckup(event)">
           <div class="form-group">
             <label for="booking-code">予約番号</label>
             <input type="text" id="booking-code" placeholder="例：OT0918" autocomplete="off" required>
@@ -351,7 +351,7 @@
           画像
         </div>
 
-        <button type="button" id="back-to-checkup-btn" class="secondary-btn">照合画面に戻る</button>
+        <button type="button" class="secondary-btn" onclick="resetCheckup()">照合画面に戻る</button>
       </div>
     </section>
   </main>
@@ -361,61 +361,45 @@
   </footer>
 
   <script>
-    const navButtons = document.querySelectorAll('.nav-btn');
-    const panels = document.querySelectorAll('.tab-panel');
-
-    function switchTab(tabName, updateHash = true) {
-      navButtons.forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-      panels.forEach((panel) => {
-        panel.classList.toggle('active', panel.id === tabName);
-      });
-      if (updateHash) {
-        history.replaceState(null, '', '#' + tabName);
+    function showTab(tabId, clickedBtn) {
+      var buttons = document.querySelectorAll('.nav-btn');
+      var panels = document.querySelectorAll('.tab-panel');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+      }
+      for (var j = 0; j < panels.length; j++) {
+        panels[j].classList.remove('active');
+      }
+      if (clickedBtn) {
+        clickedBtn.classList.add('active');
+      }
+      var target = document.getElementById(tabId);
+      if (target) {
+        target.classList.add('active');
       }
     }
 
-    navButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        switchTab(btn.dataset.tab);
-      });
-    });
-
-    // URLハッシュがあれば該当タブを開く（なければ「当医院について」）
-    const initialHash = location.hash.replace('#', '');
-    const validTabs = ['about', 'treatment', 'reservation', 'checkup'];
-    switchTab(validTabs.includes(initialHash) ? initialHash : 'about', false);
-
-    // 予約フォーム：送信しても必ず「予約できませんでした。」を表示
-    const reservationForm = document.getElementById('reservation-form');
-    const reservationError = document.getElementById('reservation-error');
-    reservationForm.addEventListener('submit', (e) => {
+    function handleReservation(e) {
       e.preventDefault();
-      reservationError.style.display = 'block';
-});
-// 検査結果照合：予約番号「OT0918」、生年月日「1999/01/01」で結果表示へ遷移
-const checkupForm = document.getElementById('checkup-form');
-const checkupError = document.getElementById('checkup-error');
-const checkupFormView = document.getElementById('checkup-form-view');
-const checkupResultView = document.getElementById('checkup-result-view');
-const backToCheckupBtn = document.getElementById('back-to-checkup-btn');
-checkupForm.addEventListener('submit', (e) => {
-e.preventDefault();
-const code = document.getElementById('booking-code').value.trim().toUpperCase();
-const birth = document.getElementById('birth-date').value.trim();
-if (code === 'OT0918' && birth === '1999/01/01') {
-checkupError.style.display = 'none';
-checkupFormView.style.display = 'none';
-checkupResultView.style.display = 'block';
-history.replaceState(null, '', '#checkup-result');
-window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('reservation-error').style.display = 'block';
+    }
+
+    function handleCheckup(e) {
+      e.preventDefault();
+      var code = document.getElementById('booking-code').value.trim().toUpperCase();
+      var birth = document.getElementById('birth-date').value.trim();
+      var errorBox = document.getElementById('checkup-error');
+
+      if (code === 'OT0918' && birth === '1999/01/01') {
+        errorBox.style.display = 'none';
+document.getElementById('checkup-form-view').style.display = 'none';
+document.getElementById('checkup-result-view').style.display = 'block';
+window.scrollTo(0, 0);
 } else {
-checkupError.style.display = 'block';
+errorBox.style.display = 'block';
 }
-});
-backToCheckupBtn.addEventListener('click', () => {
-checkupResultView.style.display = 'none';
-checkupFormView.style.display = 'block';
-history.replaceState(null, '', '#checkup');
-});
+}
+function resetCheckup() {
+document.getElementById('checkup-result-view').style.display = 'none';
+document.getElementById('checkup-form-view').style.display = 'block';
+}
