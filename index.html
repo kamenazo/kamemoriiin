@@ -19,9 +19,7 @@
       --error-text: #9e1b1b;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -93,9 +91,7 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
-    .tab-panel.active {
-      display: block;
-    }
+    .tab-panel.active { display: block; }
 
     h2 {
       margin-top: 0;
@@ -140,9 +136,7 @@
       color: var(--main);
     }
 
-    .form-group {
-      margin-bottom: 16px;
-    }
+    .form-group { margin-bottom: 16px; }
 
     label {
       display: block;
@@ -171,9 +165,7 @@
       cursor: pointer;
     }
 
-    .submit-btn:hover {
-      background-color: var(--main-dark);
-    }
+    .submit-btn:hover { background-color: var(--main-dark); }
 
     .secondary-btn {
       background-color: #ffffff;
@@ -228,10 +220,18 @@
       font-size: 0.85rem;
       padding: 20px;
     }
+
+    @media (max-width: 600px) {
+      .nav-btn {
+        flex: 1 1 40%;
+        padding: 12px 8px;
+      }
+
+      .tab-panel { padding: 22px 16px; }
+    }
   </style>
 </head>
 <body>
-
   <header>
     <h1 class="site-title">亀森医院</h1>
     <nav aria-label="メインメニュー">
@@ -243,10 +243,8 @@
   </header>
 
   <main>
-    <!-- 1. 当医院について（初期表示） -->
     <section id="about" class="tab-panel active">
       <h2>当医院について</h2>
-
       <h3>院長挨拶</h3>
       <p>
         亀森医院のホームページをご覧いただきありがとうございます。院長の亀森でございます。<br>
@@ -264,7 +262,6 @@
       </div>
     </section>
 
-    <!-- 2. 治療法 -->
     <section id="treatment" class="tab-panel">
       <h2>治療法</h2>
       <p>患者さまの症状や経過に応じて、いくつかの治療法を組み合わせてご案内しています。</p>
@@ -285,7 +282,6 @@
       </div>
     </section>
 
-    <!-- 3. 予約（常に「予約できませんでした」と表示） -->
     <section id="reservation" class="tab-panel">
       <h2>予約</h2>
       <p>ご希望の日時と必要事項をご入力のうえ、送信してください。</p>
@@ -311,9 +307,7 @@
       </div>
     </section>
 
-    <!-- 4. 健康診断・検査結果照合 -->
     <section id="checkup" class="tab-panel">
-      <!-- 照合入力ビュー -->
       <div id="checkup-form-view">
         <h2>健康診断・検査結果照合</h2>
         <p>
@@ -342,64 +336,66 @@
         </div>
       </div>
 
-      <!-- 照合成功後の遷移先ビュー -->
       <div id="checkup-result-view" style="display: none;">
         <h2>検査結果</h2>
         <p>照合が完了しました。検査結果は以下の通りです。</p>
-
-        <div class="result-image-placeholder">
-          画像
-        </div>
-
+        <div class="result-image-placeholder">画像</div>
         <button type="button" class="secondary-btn" onclick="resetCheckup()">照合画面に戻る</button>
       </div>
     </section>
   </main>
 
-  <footer>
-    &copy; 亀森医院
-  </footer>
+  <footer>&copy; 亀森医院</footer>
 
   <script>
     function showTab(tabId, clickedBtn) {
-      var buttons = document.querySelectorAll('.nav-btn');
-      var panels = document.querySelectorAll('.tab-panel');
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].classList.remove('active');
-      }
-      for (var j = 0; j < panels.length; j++) {
-        panels[j].classList.remove('active');
-      }
+      const buttons = document.querySelectorAll('.nav-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      buttons.forEach(function(button) {
+        button.classList.remove('active');
+      });
+
+      panels.forEach(function(panel) {
+        panel.classList.remove('active');
+      });
+
       if (clickedBtn) {
         clickedBtn.classList.add('active');
       }
-      var target = document.getElementById(tabId);
+
+      const target = document.getElementById(tabId);
       if (target) {
         target.classList.add('active');
       }
     }
 
-    function handleReservation(e) {
-      e.preventDefault();
+    function handleReservation(event) {
+      event.preventDefault();
       document.getElementById('reservation-error').style.display = 'block';
     }
 
-    function handleCheckup(e) {
-      e.preventDefault();
-      var code = document.getElementById('booking-code').value.trim().toUpperCase();
-      var birth = document.getElementById('birth-date').value.trim();
-      var errorBox = document.getElementById('checkup-error');
+    function handleCheckup(event) {
+      event.preventDefault();
+
+      const code = document.getElementById('booking-code').value.trim().toUpperCase();
+      const birth = document.getElementById('birth-date').value.trim();
+      const errorBox = document.getElementById('checkup-error');
 
       if (code === 'OT0918' && birth === '1999/01/01') {
         errorBox.style.display = 'none';
-document.getElementById('checkup-form-view').style.display = 'none';
-document.getElementById('checkup-result-view').style.display = 'block';
-window.scrollTo(0, 0);
-} else {
-errorBox.style.display = 'block';
-}
-}
-function resetCheckup() {
-document.getElementById('checkup-result-view').style.display = 'none';
-document.getElementById('checkup-form-view').style.display = 'block';
-}
+        document.getElementById('checkup-form-view').style.display = 'none';
+        document.getElementById('checkup-result-view').style.display = 'block';
+        window.scrollTo(0, 0);
+      } else {
+        errorBox.style.display = 'block';
+      }
+    }
+
+    function resetCheckup() {
+      document.getElementById('checkup-result-view').style.display = 'none';
+      document.getElementById('checkup-form-view').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
